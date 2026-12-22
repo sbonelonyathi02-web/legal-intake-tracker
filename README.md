@@ -11,7 +11,7 @@ A prototype for submitting and tracking NDA review requests. All data is invente
 ## Dashboard
 ![Dashboard](Dashboard.png)
 
-## Process before and after
+## Process before and after. The map shows the target process. Recording expiry dates and highlighting unassigned requests are still planned.
 ![Process map](nda_review_before_and_after.svg)
 
 ## Run it
