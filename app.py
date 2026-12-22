@@ -60,5 +60,9 @@ if ids:
         st.success(f"Request #{req_id} updated")
 
 st.subheader("All requests")
-st.dataframe(pd.read_sql("SELECT * FROM requests", db), hide_index=True)
+df = pd.read_sql("SELECT * FROM requests", db)
+late = (pd.to_datetime(df["needed"]) < pd.Timestamp(date.today())) & (df["status"] != "Closed")
+df.insert(0, "overdue", late.map({True: "Yes", False: ""}))
+st.metric("Overdue requests", int(late.sum()))
+st.dataframe(df, hide_index=True)
 db.close()
